@@ -127,7 +127,9 @@ export function ProjectArtwork({ variant }: { variant: number }) {
   const active = !reducedMotion
   const glass = 'url(#project-glass)'
   const solid = 'url(#project-solid)'
-  const accent = ['#b9dbff', '#9ff5dc', '#ffdda7', '#d0c7ff', '#a1edff', '#c6c9ff', '#b3f2e6'][variant] || '#b9dbff'
+  const accent = ['#fde68a', '#9ff5dc', '#bae6fd', '#d0c7ff', '#e9d5ff', '#c7d2fe', '#99f6e4'][variant] || '#b9dbff'
+  const solidTop = ['#2b3448', '#155449', '#1d5fb8', '#3545a8', '#44208a', '#393bb3', '#13635c'][variant] || '#355fc2'
+  const solidBot = ['#171e2c', '#092c27', '#0e3475', '#1a236b', '#1e0e47', '#1e206e', '#083633'][variant] || '#132f80'
 
   const scenes = [
     <BoltmanWorkflow key="boltman" surface={solid} active={active} />,
@@ -324,8 +326,8 @@ export function ProjectArtwork({ variant }: { variant: number }) {
             <stop offset="1" stopColor={accent} stopOpacity=".08" />
           </linearGradient>
           <linearGradient id="project-solid" x2="1" y2="1">
-            <stop stopColor="#355fc2" />
-            <stop offset="1" stopColor="#132f80" />
+            <stop stopColor={solidTop} />
+            <stop offset="1" stopColor={solidBot} />
           </linearGradient>
           <radialGradient id="project-glow">
             <stop stopColor={accent} stopOpacity=".28" />
