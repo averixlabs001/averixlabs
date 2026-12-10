@@ -1,0 +1,10 @@
+{
+  "description": "Averix Labs helps enterprises replace manual workflows with custom ERP and SaaS platforms, AI automation, and digital growth systems.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
