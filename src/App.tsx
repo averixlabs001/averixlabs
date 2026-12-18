@@ -249,11 +249,9 @@ export default function App() {
       </section>
       <section className="metrics-strip" aria-label="Averix Labs in numbers"><div className="shell metrics-grid">{metrics.map(([value, label]) => <div className="impact" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
       <section className="cap-section" id="capabilities"><div className="section shell">
-        <p className="eyebrow"><span>01</span> / CAPABILITIES</p>
         <div className="section-heading"><h2>See what we build.</h2><p>From ERP to voice AI, explore six ways we build software around how your business works.</p></div>
         <div className="cap-layout">
           <div className="cap-picker" role="group" aria-label="Explore capabilities">
-            <p>EXPLORE / 06 CAPABILITIES</p>
             {capabilities.map(({ title, icon: Icon }, i) => <button type="button" key={title} onClick={() => setCap(i)} aria-label={`${capabilityLabels[i]}: ${title}`} aria-pressed={cap === i} aria-controls="capability-preview">
               <Icon size={21} aria-hidden="true"/><span>{capabilityLabels[i]}</span><ChevronRight size={16} aria-hidden="true"/>
             </button>)}
@@ -264,7 +262,6 @@ export default function App() {
         </div>
       </div></section>
       <section className="systems-section" id="systems"><div className="section shell">
-        <p className="eyebrow"><span>02</span> / SHIPPED SYSTEMS</p>
         <div className="section-heading" id="case-studies"><h2>Built for production.</h2><p>Seven systems addressing real operational challenges, from inventory at scale to document intelligence.</p></div>
         <div className="showcase-grid">
           <motion.article className="showcase-stage" data-system={project} key={project} initial={{ opacity: 0.88 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
@@ -318,13 +315,12 @@ export default function App() {
         </div>
       </div></section>
       <section className="delivery" id="delivery"><div className="section shell">
-        <p className="eyebrow"><span>03</span> / DELIVERY ENGINE</p>
         <div className="section-heading"><h2>From brief to production,<br className="hidden sm:block"/> with zero guesswork.</h2><p>Five stages with clear outputs, from mapping business rules to deploying and supporting the system.</p></div>
         <div className="stage-tabs" aria-label="Delivery stages">{stages.map(({ name }, i) => <button key={name} type="button" onClick={() => setStage(i)} aria-pressed={stage === i}><span>{pad(i + 1)}</span>{name}</button>)}</div>
         <motion.div className="stage-panel" key={stage} initial={{ opacity: .65, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}><div><div className="stage-icon"><currentStage.icon size={23}/></div><h3>{currentStage.name}</h3><p>{currentStage.desc}</p></div><div><p className="eyebrow">STAGE OUTPUTS</p><ul>{currentStage.outputs.map(output => <li key={output}><Check size={16}/>{output}</li>)}</ul></div></motion.div>
       </div></section>
       <section className="section shell contact" id="company"><div className="contact-card" id="contact">
-        <div><p className="eyebrow"><span>04</span> / CONTACT</p><h2>Ideas made useful.</h2><p>Let’s build your next B2B platform or AI system.</p><div className="contact-links"><a href="tel:+919832560193">+91 98325 60193 <ArrowUpRight size={16}/></a><a href="https://averixlabs.in">averixlabs.in <ArrowUpRight size={16}/></a></div></div>
+        <div><h2>Ideas made useful.</h2><p>Let’s build your next B2B platform or AI system.</p><div className="contact-links"><a href="tel:+919832560193">+91 98325 60193 <ArrowUpRight size={16}/></a><a href="https://averixlabs.in">averixlabs.in <ArrowUpRight size={16}/></a></div></div>
         <form className="brief-form" onSubmit={submitBrief}><input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off"/><div className="form-grid"><label>Name<input name="name" autoComplete="name" placeholder="Full name" required/></label><label>Company<input name="company" autoComplete="organization" placeholder="Company name" required/></label><label className="form-field-full">Email or Phone<input name="contact" autoComplete="email" placeholder="you@company.com or +91 ..." required/></label><label>System Type<select name="type" defaultValue="" required><option value="" disabled>Select a system</option>{capabilities.map(({ title }) => <option key={title}>{title}</option>)}<option>Other / Not sure yet</option></select></label><label>Timeline<select name="timeline" defaultValue="" required><option value="" disabled>Select a timeline</option>{['As soon as possible', '1–3 months', '3–6 months', 'Exploring options'].map(time => <option key={time}>{time}</option>)}</select></label></div><button type="submit" className="button button-cobalt" disabled={formStatus === 'submitting'}>{formStatus === 'submitting' ? 'Sending…' : <>Send Engineering Brief <ArrowRight size={17}/></>}</button><p className="form-note">We typically respond within one business day.</p>
         {formStatus === 'success' && <p className="form-status form-status-success" role="status"><Check size={16}/>{formMessage}</p>}
         {formStatus === 'error' && <p className="form-status form-status-error" role="alert">{formMessage}</p>}</form>
